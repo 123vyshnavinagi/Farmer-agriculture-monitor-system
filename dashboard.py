@@ -360,6 +360,74 @@ try:
     </style>
     """, unsafe_allow_html=True)
 
+    # Soft farmer-friendly look (comes last, so it overrides the styles above)
+    st.markdown("""
+    <style>
+    .stApp {
+        background: radial-gradient(700px 420px at 100% 0%, #DCEEFF, transparent 65%),
+                    radial-gradient(700px 500px at 0% 100%, #FBE3D5, transparent 60%), #EAF3E5;
+        background-attachment: fixed; color: #294735;
+    }
+    .stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label { color: #294735; }
+    .block-container { padding-top: 2.5rem; max-width: 1250px; }
+
+    /* Sidebar */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #DDF1DF, #FFF8E8 55%, #DCEEFF);
+        box-shadow: 4px 0 18px rgba(41,71,53,.08);
+    }
+
+    /* Banner */
+    .banner {
+        background: linear-gradient(110deg, #CDEBD1, #FFF0C2 55%, #FBE3D5);
+        color: #294735; border-radius: 24px; padding: 26px 30px;
+        box-shadow: 0 8px 22px rgba(41,71,53,.12);
+    }
+    .banner h1 { color: #294735; }
+
+    /* Tabs as rounded buttons */
+    [role="tablist"] { gap: 8px; flex-wrap: wrap; }
+    [data-testid="stTab"] {
+        background: #FFF8E8; border-radius: 99px; padding: 4px 18px;
+        transition: transform .2s, background .2s;
+    }
+    [data-testid="stTab"]:hover { background: #FFF0C2; transform: translateY(-2px); }
+    [data-testid="stTab"][aria-selected="true"] { background: #39744A; }
+    [data-testid="stTab"][aria-selected="true"] p,
+    [data-testid="stTab"]:hover[aria-selected="true"] p { color: #FFF8E8 !important; font-weight: 700; }
+    [data-baseweb="tab-highlight"], [data-baseweb="tab-border"],
+    .react-aria-SelectionIndicator { display: none !important; }
+
+    /* Green language buttons instead of red */
+    [data-testid="stRadioOption"][data-selected="true"] > div > div:first-child { background: #39744A !important; }
+
+    /* Cream panel behind each tab */
+    [role="tabpanel"] {
+        background: rgba(255,248,232,.85); border-radius: 22px; padding: 18px 22px;
+        box-shadow: 0 6px 20px rgba(41,71,53,.07);
+    }
+
+    /* Value cards in alternating pastel colours */
+    [data-testid="stMetric"] {
+        background: #DDF1DF; border: none; border-radius: 20px; padding: 16px 18px;
+        box-shadow: 0 5px 14px rgba(41,71,53,.10); transition: transform .2s, box-shadow .2s;
+    }
+    [data-testid="stColumn"]:nth-of-type(2) [data-testid="stMetric"] { background: #DCEEFF; }
+    [data-testid="stColumn"]:nth-of-type(3) [data-testid="stMetric"] { background: #FBE3D5; }
+    [data-testid="stMetric"]:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(41,71,53,.16); }
+
+    /* Dropdowns, messages, charts, tables and map */
+    [data-baseweb="select"] > div, .stSelectbox div[data-baseweb="select"] {
+        background: #FFF8E8; border-color: #9CC5A6 !important; border-radius: 12px;
+    }
+    [data-testid="stAlertContainer"] { border-radius: 16px; }
+    [data-testid="stDataFrame"] {
+        border-radius: 16px; overflow: hidden; box-shadow: 0 5px 14px rgba(41,71,53,.10);
+    }
+    iframe { border-radius: 18px; }
+    </style>
+    """, unsafe_allow_html=True)
+
     farmer_tab, overview_tab, trends_tab, map_tab, about_tab, ml_tab = st.tabs(
         [tr("👨‍🌾 For Farmers"), tr("Overview"), tr("Trends"), tr("Map (2025)"), tr("About"), tr("ML Prediction")]
     )
