@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Google Earth Engine credentials
+service_account*.json
+*.json.key
